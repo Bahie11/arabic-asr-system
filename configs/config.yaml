@@ -1,0 +1,76 @@
+# Arabic ASR Configuration File
+# Hyperparameters and system settings
+
+# Audio Processing
+audio:
+  sample_rate: 16000          # Hz
+  n_mels: 80                  # Mel frequency bins
+  n_fft: 400                  # FFT window size (25ms @ 16kHz)
+  hop_length: 160             # Hop length (10ms @ 16kHz)
+  f_min: 80                   # Minimum frequency (Hz)
+  f_max: 7600                 # Maximum frequency (Hz)
+
+# Model Architecture
+model:
+  vocab_size: 100             # Arabic character vocabulary size
+  cnn_filters: 256            # CNN filter size
+  cnn_kernel: 3               # CNN kernel size
+  cnn_dropout: 0.2            # CNN dropout rate
+  lstm_units: 256             # LSTM hidden units per direction
+  lstm_layers: 2              # Number of LSTM layers
+  lstm_dropout: 0.3           # LSTM dropout rate
+  max_parameters: 50000000    # Maximum model parameters
+
+# Training Configuration
+training:
+  batch_size: 16              # Training batch size
+  epochs: 30                  # Maximum epochs
+  learning_rate: 0.001        # Initial learning rate
+  weight_decay: 0.0001        # L2 regularization weight
+  gradient_clip_norm: 5.0     # Gradient clipping maximum norm
+  warmup_steps_percent: 0.05  # Warmup as % of total steps
+
+# Learning Rate Scheduler (ReduceLROnPlateau)
+scheduler:
+  factor: 0.5                 # LR reduction factor
+  patience: 2                 # Patience before reduction
+  min_lr: 0.00001             # Minimum learning rate
+
+# Early Stopping
+early_stopping:
+  patience: 5                 # Patience in epochs
+  min_delta: 0.0001           # Minimum improvement threshold
+
+# Data Split
+data_split:
+  train: 0.8                  # 80% training
+  validation: 0.1             # 10% validation
+  test: 0.1                   # 10% test
+
+# Dataset
+dataset:
+  primary: "mozilla-foundation/common_voice_13_0"  # Primary dataset
+  language: "ar"              # Arabic
+  streaming: true             # Stream without disk download
+  max_samples_for_testing: null  # null = use all; set to 100 for testing
+
+# Hardware
+hardware:
+  device: "auto"              # "auto", "cuda", "cpu"
+  num_workers: 4              # DataLoader workers
+  pin_memory: true            # Pin memory for DataLoader
+
+# Paths
+paths:
+  models_dir: "./models"
+  checkpoints_dir: "./models/checkpoints"
+  logs_dir: "./logs"
+  data_dir: "./data"
+  configs_dir: "./configs"
+
+# Logging
+logging:
+  level: "INFO"               # DEBUG, INFO, WARNING, ERROR
+  log_frequency: 10           # Log every N batches
+  save_metrics: true          # Save metrics to JSON
+  plot_curves: true           # Plot training curves
